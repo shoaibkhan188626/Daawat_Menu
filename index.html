@@ -563,7 +563,11 @@ var SYNONYMS = {
   panir:"paneer", mandhi:"mandi", rabri:"rabdi", anda:"egg", machli:"fish", machhi:"fish",
   lehsun:"lehsuni", desert:"dessert", deserts:"dessert", sweets:"dessert", sweet:"dessert",
   mocktails:"mocktail", drinks:"mocktail", starters:"starter", gravies:"gravy",
-  vegitarian:"veg", vegetarian:"veg", naan:"naan", roti:"roti", bread:"breads", breads:"breads"
+  vegitarian:"veg", vegetarian:"veg", naan:"naan", roti:"roti", bread:"breads", breads:"breads",
+  dal:"dal", daal:"dal", lassi:"lassi", chaas:"chaas", chai:"tea", coffee:"coffee",
+  gosht:"mutton", murgh:"chicken", murg:"chicken", jhinga:"prawn", prawns:"prawn",
+  aloo:"aloo", gobi:"gobi", bhindi:"bhindi", palak:"palak", methi:"methi",
+  tikkah:"tikka", tikah:"tikka", handi:"handi", angara:"angara", lapeta:"lapeta", lapeeta:"lapeta"
 };
 function norm(str){
   return String(str).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
@@ -581,7 +585,7 @@ MENU.forEach(function(cat){
       name: it[0], price: it[1], veg: !!it[2], special: !!it[3],
       catId: cat.id, catTitle: cat.title, idx: i,
       nameNorm: norm(it[0]),
-      hay: norm(it[0] + " " + cat.title + (it[2] ? " veg vegetarian" : " non veg") + (it[3] ? " chef special" : ""))
+      hay: norm(it[0] + " " + cat.title + (it[3] ? " chef special" : ""))
     });
   });
 });
@@ -601,7 +605,7 @@ function scoreDish(d, qTokens, qNorm){
     if(words.indexOf(t) !== -1) score += 30;
     else if(words.some(function(w){ return w.indexOf(t) === 0; })) score += 22;
     else if(d.nameNorm.indexOf(t) !== -1) score += 14;
-    else if(d.hay.indexOf(t) !== -1) score += 6;
+    else if(t.length >= 4 && (" " + d.hay + " ").indexOf(" " + t + " ") !== -1) score += 6;
     else return -1;
   }
   if(d.special) score += 4;
@@ -726,7 +730,8 @@ function openSuggest(){
         + '</button>';
     }).join("");
     Array.prototype.forEach.call(suggestList.querySelectorAll(".sug"), function(el){
-      el.addEventListener("mousedown", function(e){ e.preventDefault(); pickSuggestion(+el.dataset.i); });
+      el.addEventListener("mousedown", function(e){ e.preventDefault(); });
+      el.addEventListener("click", function(){ pickSuggestion(+el.dataset.i); });
       el.addEventListener("mousemove", function(){ setActive(+el.dataset.i); });
     });
   }
