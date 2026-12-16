@@ -207,6 +207,8 @@
 
   /* ---------- Menu sections ---------- */
   .cat{margin-top:44px; scroll-margin-top:138px}
+  .cat-photo{margin:14px 0 4px; border-radius:18px; overflow:hidden; border:1px solid var(--line-soft)}
+  .cat-photo img{width:100%; height:clamp(150px,32vw,240px); object-fit:cover; display:block}
   .cat-head{display:flex; align-items:center; gap:16px; margin-bottom:6px}
   .cat-head h3{font-family:"Marcellus",serif; font-weight:400; font-size:clamp(23px,4.6vw,31px); margin:0; letter-spacing:.05em; color:#f7e3b0}
   .cat-head .rule{flex:1; height:1px; background:var(--line)}
@@ -420,6 +422,10 @@
     <figure class="sig"><img src="assets/paneer.jpg" alt="" loading="lazy" /><figcaption><b>Paneer Tikka</b><span>₹349</span></figcaption></figure>
     <figure class="sig"><img src="assets/shawarma.jpg" alt="" loading="lazy" /><figcaption><b>Plate Shawarma</b><span>₹249</span></figcaption></figure>
     <figure class="sig"><img src="assets/mandi.jpg" alt="" loading="lazy" /><figcaption><b>B.B.Q Mandi</b><span>₹1,599</span><small>The full-family platter</small></figcaption></figure>
+    <figure class="sig"><img src="assets/mutton.jpg" alt="" loading="lazy" /><figcaption><b>Mutton Handi</b><span>Slow-cooked</span></figcaption></figure>
+    <figure class="sig"><img src="assets/chinese.jpg" alt="" loading="lazy" /><figcaption><b>Hakka Noodles</b><span>Wok-tossed</span></figcaption></figure>
+    <figure class="sig"><img src="assets/pizza.jpg" alt="" loading="lazy" /><figcaption><b>Chicken Pizza</b><span>Cheese pull</span></figcaption></figure>
+    <figure class="sig"><img src="assets/breads.jpg" alt="" loading="lazy" /><figcaption><b>Butter Naan</b><span>From the tandoor</span></figcaption></figure>
   </div>
 
   <section class="visit" aria-labelledby="visit-h">
@@ -449,12 +455,12 @@
 /* Menu as listed for Daawat Multi-Cuisine Family Restaurant on Zomato (Dec 2026).
    Item: [name, price, veg?, chefSpecial?] */
 var MENU = [
- { id:"mandi-biryani", title:"Mandi & Biryani", note:"The house pride — mandi platters for the family, dum biryani by the plate, handi or jumbo.", items:[
+ { id:"mandi-biryani", photo:"assets/mandi.jpg", title:"Mandi & Biryani", note:"The house pride — mandi platters for the family, dum biryani by the plate, handi or jumbo.", items:[
    ["Daawat Special B.B.Q Mandi",1599,0,1],["Tandoori Mandi",499],["Chicken Tandoori Mandi (One Serve)",289],
    ["Chicken Hyderabadi Dum Biryani — Jumbo",700],["Chicken Hyderabadi Dum Biryani — Handi",349],
    ["Chicken Hyderabadi Dum Biryani — Plate",189],["Mandi Rice",199]
  ]},
- { id:"tandoor", title:"Tandoor & Kebabs", note:"Straight from the clay oven — chicken, mutton, fish and paneer.", items:[
+ { id:"tandoor", photo:"assets/tandoor.jpg", title:"Tandoor & Kebabs", note:"Straight from the clay oven — chicken, mutton, fish and paneer.", items:[
    ["Mutton Chop",699],["Mutton Galouti Kebab",499],["Mutton Shami Kebab",449],["Mutton Seekh Kebab",419],
    ["Fish Tikka",399],["Fish Pahadi Kebab",399],["Fish Banjara Kebab",399],["Fish Angara Tikka",399],
    ["Chicken Afghani Tikka",359],["Chicken Makrana Tangdi",359],
@@ -465,7 +471,7 @@ var MENU = [
    ["Paneer Achari Tikka",349,1],["Paneer Banjara Tikka",349,1],["Paneer Pahadi Tikka",349,1],["Paneer Lehsuni Tikka",349,1],
    ["Chicken Achari Tikka",319],["Tandoori Chicken Tikka",299],["Tandoori Chicken (Half)",299]
  ]},
- { id:"starters", title:"Chicken & Fish Starters", note:"Indo-Chinese favourites — 65, lollipop, dragon, kurkure and friends.", items:[
+ { id:"starters", photo:"assets/lollipop.jpg", title:"Chicken & Fish Starters", note:"Indo-Chinese favourites — 65, lollipop, dragon, kurkure and friends.", items:[
    ["Chicken Chinese Platter",649,0,1],
    ["Fish Chilli",399],["Fish Kurkure",399],["Fish Hot Garlic Sauce",399],["Fish Dragon",349],
    ["Chicken Spring Roll",349],["Chicken Mongolian",349],["Chicken Lemon",349],["Chicken Drum of Heaven",349],
@@ -475,7 +481,7 @@ var MENU = [
    ["Chicken Lemon Gravy",359],["Chicken Hot Garlic Gravy",349],["Chicken Dragon Gravy",299],["Chicken Chilli Gravy",299],
    ["Crumb Fried Chicken",299]
  ]},
- { id:"chicken-main", title:"Chicken Main Course", note:"Handis, kadhais and Mughlai gravies — best with butter naan.", items:[
+ { id:"chicken-main", photo:"assets/butter.jpg", title:"Chicken Main Course", note:"Handis, kadhais and Mughlai gravies — best with butter naan.", items:[
    ["Daawat Chef Special Chicken",649,0,1],["Murgh Musallam",539],
    ["Chicken Afghani",399],["Chicken Maharaja",379],
    ["Chicken Rara Masala",349],["Butter Chicken",349],["Chicken Patiala",349],["Murgh Saag Wala",349],
@@ -485,14 +491,14 @@ var MENU = [
    ["Chicken Handi",289],["Chicken Kolhapuri",289],["Chicken Masala",289],["Kadhai Chicken",289],
    ["Chicken Curry",279]
  ]},
- { id:"mutton-main", title:"Mutton Main Course", note:"Slow-cooked and full of dum — rogan josh to laal maas.", items:[
+ { id:"mutton-main", photo:"assets/mutton.jpg", title:"Mutton Main Course", note:"Slow-cooked and full of dum — rogan josh to laal maas.", items:[
    ["Daawat Chef Special Mutton",889,0,1],
    ["Mutton Rara",499],["Mutton Maharaja",499],
    ["Mutton Bhuna Masala",449],["Mutton Rogan Josh",449],["Mutton Laal Maas",449],
    ["Mutton Mughlai (Korma)",449],["Mutton Peshawari",449],["Mutton Hyderabadi",449],
    ["Mutton Handi",429],["Mutton Curry",429],["Mutton Kadhai",429],["Mutton Lapeta",429]
  ]},
- { id:"veg", title:"Veg & Paneer", note:"Paneer every way, plus egg curries for good measure.", items:[
+ { id:"veg", photo:"assets/paneer.jpg", title:"Veg & Paneer", note:"Paneer every way, plus egg curries for good measure.", items:[
    ["Kaju Paneer",319,1],
    ["Paneer Tikka Masala",299,1],["Paneer Lababdar",299,1],["Paneer Butter Masala",299,1],["Kaju Masala",299,1],
    ["Paneer Dopyaza",299,1],["Adraki Paneer",299,1],["Paneer Hyderabadi",299,1],
@@ -506,7 +512,7 @@ var MENU = [
    ["Veg Hyderabadi",239,1],["Veg Manchurian",239,1],
    ["Egg Curry",169],["Egg Kheema Curry",169],["Egg Masala",169],["Egg Bhurji",149]
  ]},
- { id:"chinese", title:"Chinese — Soup, Noodles & Rice", note:"Wok-tossed, schezwan-hot, and a manchow to start.", items:[
+ { id:"chinese", photo:"assets/chinese.jpg", title:"Chinese — Soup, Noodles & Rice", note:"Wok-tossed, schezwan-hot, and a manchow to start.", items:[
    ["Triple Schezwan Fried Rice",399],["Mix Fried Rice",299],["Prawns Fried Rice",299],["Daawat Special Fried Rice",299,0,1],
    ["Chicken Fried Rice",249],["Daawat Special Noodles",249,0,1],
    ["Chilli Garlic Noodles",239],["Schezwan Noodles",239],["Hakka Noodles",229],
@@ -514,14 +520,14 @@ var MENU = [
    ["Mint Lime Soup",169,1],["Lemon Coriander Soup",159,1],
    ["Manchow Soup",149],["Hot & Sour Soup",149],["Fresh Onion Soup",149]
  ]},
- { id:"breads-rice", title:"Breads & Rice", note:"Tandoori roti from ₹20; pulaos and jeera rice to soak up the gravy.", items:[
+ { id:"breads-rice", photo:"assets/breads.jpg", title:"Breads & Rice", note:"Tandoori roti from ₹20; pulaos and jeera rice to soak up the gravy.", items:[
    ["Daawat Special Rice",279,1,1],["Kaju Rice",249,1],
    ["Lemon Rice",199,1],["Kashmiri Pulao",199,1],["Masala Rice",199,1],["Veg Pulao",199,1],
    ["Garlic Jeera Rice",169,1],["Jeera Rice",109,1],["Steam Rice",89,1],
    ["Butter Cheese Naan",99,1],["Garlic Naan",80,1],["Butter Naan",70,1],
    ["Lachcha Paratha",50,1],["Tandoori Butter Roti",30,1],["Tandoori Roti",20,1]
  ]},
- { id:"fast-food", title:"Shawarma, Pizza & Fast Food", note:"For the younger table — shawarma, burgers, sandwiches and fries.", items:[
+ { id:"fast-food", photo:"assets/pizza.jpg", title:"Shawarma, Pizza & Fast Food", note:"For the younger table — shawarma, burgers, sandwiches and fries.", items:[
    ["B.B.Q Chicken Pizza",329],["Chicken Tikka Pizza",319],["B.B.Q Paneer Pizza",299,1],
    ["Paneer Tikka Pizza",259,1],["Plate Shawarma",249],["Chicken Cheese Sandwich",239],
    ["Chicken Tikka Sandwich",239],["Margherita Pizza",229,1],["Veg Pizza",229,1],
@@ -531,7 +537,7 @@ var MENU = [
    ["Crispy Fried Veg Burger",159,1],["Peri Peri Fries",150,1],["Cheese Grilled Sandwich",149,1],
    ["Veg Grilled Sandwich",129,1],["French Fries",120,1],["Classic Shawarma",119]
  ]},
- { id:"desserts", title:"Desserts & Mocktails", note:"End the daawat sweet — rabdi, shahi tukda and a mojito.", items:[
+ { id:"desserts", photo:"assets/rabdi.jpg", title:"Desserts & Mocktails", note:"End the daawat sweet — rabdi, shahi tukda and a mojito.", items:[
    ["Gulab Jamun",199,1],["Malai Rabdi",199,1],["Mango Rabdi",199,1],["Shahi Tukda (4 pc)",159,1],
    ["Blue Lagoon Mocktail",90,1],["Mint Mojito",90,1]
  ]}
@@ -655,6 +661,7 @@ function render(){
     shown += items.length;
     html += '<section class="cat" id="' + cat.id + '" aria-label="' + esc(cat.title) + '">'
       + '<div class="cat-head"><h3>' + esc(cat.title) + '</h3><div class="rule"></div><span class="n">' + items.length + ' dishes</span></div>'
+      + (cat.photo && !q ? '<div class="cat-photo"><img src="' + cat.photo + '" alt="' + esc(cat.title) + '" loading="lazy" /></div>' : '')
       + (cat.note ? '<p class="cat-note">' + esc(cat.note) + '</p>' : '')
       + '<div class="items">'
       + items.map(function(d){
